@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Org Chart Validation Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .pass { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .fail { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+    </style>
+</head>
+<body>
+    <h1>D3.js Organizational Chart Validation</h1>
+    <div id="test-results"></div>
+
+    <script>
+        const tests = [
+            {
+                name: "HTML file exists with D3.js CDN",
+                check: () => document.querySelector('script[src*="d3js.org"]') !== null
+            },
+            {
+                name: "Chart container exists",
+                check: () => document.getElementById('chart') !== null
+            },
+            {
+                name: "CSS file loaded",
+                check: () => document.querySelector('link[href="styles.css"]') !== null
+            },
+            {
+                name: "JavaScript file loaded",
+                check: () => document.querySelector('script[src="orgchart.js"]') !== null
+            }
+        ];
+
+        function runTests() {
+            const resultsDiv = document.getElementById('test-results');
+
+            tests.forEach(test => {
+                const result = document.createElement('div');
+                result.className = 'test-result';
+
+                try {
+                    const passed = test.check();
+                    result.className += passed ? ' pass' : ' fail';
+                    result.textContent = `${passed ? '✅' : '❌'} ${test.name}`;
+                } catch (error) {
+                    result.className += ' fail';
+                    result.textContent = `❌ ${test.name} - Error: ${error.message}`;
+                }
+
+                resultsDiv.appendChild(result);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', runTests);
+    </script>
+</body>
+</html>

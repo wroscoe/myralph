@@ -1,0 +1,240 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    overflow: hidden;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 15px 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 24px;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+#chart {
+    width: 100vw;
+    height: 100vh;
+    padding-top: 80px;
+    cursor: grab;
+}
+
+#chart:active {
+    cursor: grabbing;
+}
+
+/* SVG styles */
+svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Node styles */
+.node {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.node rect {
+    stroke: #fff;
+    stroke-width: 2px;
+    fill: #3498db;
+    rx: 8;
+    ry: 8;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s ease;
+}
+
+/* Hierarchy level colors */
+.node.level-0 rect {
+    fill: #2c3e50; /* CEO - Dark blue */
+}
+
+.node.level-1 rect {
+    fill: #3498db; /* VP - Medium blue */
+}
+
+.node.level-2 rect {
+    fill: #5dade2; /* Director - Light blue */
+}
+
+.node.level-3 rect {
+    fill: #85c1e9; /* Manager - Lightest blue */
+}
+
+/* Hover effects */
+.node:hover rect {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+}
+
+.node.level-0:hover rect {
+    fill: #34495e;
+}
+
+.node.level-1:hover rect {
+    fill: #2980b9;
+}
+
+.node.level-2:hover rect {
+    fill: #3498db;
+}
+
+.node.level-3:hover rect {
+    fill: #5dade2;
+}
+
+/* Text styles */
+.node text {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-anchor: middle;
+    fill: white;
+    pointer-events: none;
+    user-select: none;
+}
+
+.node .name-text {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.node .title-text {
+    font-weight: normal;
+    font-size: 12px;
+    fill: rgba(255, 255, 255, 0.9);
+}
+
+/* Link styles */
+.link {
+    fill: none;
+    stroke: #bdc3c7;
+    stroke-width: 2px;
+    transition: all 0.3s ease;
+}
+
+.link:hover {
+    stroke: #3498db;
+    stroke-width: 3px;
+}
+
+/* Collapsed node indicator */
+.node.has-children.collapsed::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #e74c3c;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Expand/collapse button styles */
+.expand-button {
+    fill: #e74c3c;
+    stroke: #fff;
+    stroke-width: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.expand-button:hover {
+    fill: #c0392b;
+    transform: scale(1.1);
+}
+
+.expand-button-text {
+    fill: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+/* Animation classes */
+.entering {
+    opacity: 0;
+    transform: scale(0.8);
+}
+
+.entering.active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.5s ease;
+}
+
+.exiting {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.exiting.active {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .header {
+        padding: 10px 15px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .header p {
+        font-size: 12px;
+    }
+
+    #chart {
+        padding-top: 70px;
+    }
+
+    .node .name-text {
+        font-size: 12px;
+    }
+
+    .node .title-text {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 18px;
+    }
+
+    .node .name-text {
+        font-size: 11px;
+    }
+
+    .node .title-text {
+        font-size: 9px;
+    }
+}
